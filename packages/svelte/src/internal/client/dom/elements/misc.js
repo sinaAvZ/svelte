@@ -14,10 +14,12 @@ export function autofocus(dom, value) {
 		dom.autofocus = true;
 
 		queue_micro_task(() => {
-			if (document.activeElement === body) {
+			if (document.activeElement === body && dom.autofocus) {
 				dom.focus();
 			}
 		});
+	} else {
+		dom.autofocus = false;
 	}
 }
 
